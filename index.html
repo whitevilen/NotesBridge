@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notes Bridge | Your Study Partner</title>
+  <link rel="icon" href="/img/notesbridge.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="logo" onclick="showView('home')">Notes<span>Bridge</span></div>
+      <div class="nav-links">
+        <a href="#" class="nav-item active" onclick="showView('home')">Home</a>
+        <a href="#about" class="nav-item">About</a>
+      </div>
+      <div class="nav-action">
+        <button class="contact-pill" onclick="toggleSupport()">Support ?</button>
+      </div>
+
+      <div id="support-modal" class="support-modal">
+        <div class="support-content">
+          <div style="font-size: 40px; margin-bottom: 10px;">👋</div>
+          <h3>Help & Support</h3>
+          <p>Latest updates aur help ke liye hamara WhatsApp channel join karein.</p>
+          <a href="https://whatsapp.com/channel/YOUR_LINK" target="_blank" class="whatsapp-btn">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WA" width="20">
+            Join WhatsApp Channel
+          </a>
+          <button class="close-support" onclick="toggleSupport()">Maybe Later</button>
+        </div>
+      </div>
+      <div id="support-overlay" class="support-overlay" onclick="toggleSupport()"></div>
+    </div>
+  </nav>
+
+  <main id="app">
+    <section id="home" class="view active">
+      <h1>Welcome, Student</h1>
+      <p>What are you looking for today?</p>
+      <div class="grid">
+        <div class="card main-card" onclick="showView('departments')">
+          <h2>Old Question Papers</h2>
+        </div>
+        <div class="card main-card">
+          <h2>Notes (Coming soon)</h2>
+        </div>
+      </div>
+    </section>
+
+    <section id="departments" class="view">
+      <button class="back-btn" onclick="showView('home')">← Back</button>
+      <h1>Select Department</h1>
+      <div class="grid">
+        <div class="card" onclick="showView('universities')">MCA</div>
+        <div class="card">BCA (Coming soon)</div>
+        <div class="card">MBA (Coming soon)</div>
+        <div class="card">B.Tech (Coming soon)</div>
+      </div>
+    </section>
+
+    <section id="universities" class="view">
+      <button class="back-btn" onclick="showView('departments')">← Back</button>
+      <h1>Select University</h1>
+      <div class="grid">
+        <div class="card" onclick="showView('semesters')">Rajasthan Technical University</div>
+        <div class="card">Other Universities (Coming soon)</div>
+      </div>
+    </section>
+
+    <section id="semesters" class="view">
+      <button class="back-btn" onclick="showView('universities')">← Back</button>
+      <h1>Select Semester</h1>
+      <div class="grid">
+        <div class="card" onclick="selectSemester('semester1')">Semester 1</div>
+        <div class="card">Semester 2 (Soon)</div>
+        <div class="card">Semester 3 (Soon)</div>
+        <div class="card">Semester 4 (Soon)</div>
+      </div>
+    </section>
+
+    <section id="years" class="view">
+      <button class="back-btn" onclick="showView('semesters')">← Back</button>
+      <h1>Select Year</h1>
+      <div class="grid">
+        <div class="card" onclick="selectYear('2023')">2023</div>
+        <div class="card">2025 (Soon)</div>
+        <div class="card">2024 (Soon)</div>
+        <div class="card">2022 (Soon)</div>
+        <div class="card">2021 (Soon)</div>
+      </div>
+    </section>
+
+    <section id="semester1" class="view">
+      <button class="back-btn" onclick="showView('years')">← Back</button>
+      <h1>Available Subjects</h1>
+      <div class="list">
+        <div class="list-item"
+          onclick="showDownload('Mathematical Foundations in Computer Science', 'mca-1-sem-mathematical-foundations-in-computer-science-2023.pdf')">
+          Mathematical Foundations in Computer Science</div>
+        <div class="list-item" onclick="showDownload('Object Oriented Programming with C++', 'oops.pdf')">Object
+          Oriented Programming with C++</div>
+        <div class="list-item" onclick="showDownload('Operating System', 'mca-1-sem-operating-system-2023.pdf')">
+          Operating System</div>
+        <div class="list-item" onclick="showDownload('Operating System', 'mca-1-sem-computer-architecture-2023.pdf')">
+          Computer Architecture</div>
+        <div class="list-item" onclick="showDownload('Operating System', 'mca-1-sem-database-systems-2023.pdf')">
+          Database Systems </div>
+        <div class="list-item" onclick="showDownload('Operating System', 'mca-1-sem-web-technologies-2023.pdf')">
+          Web Technologies</div>
+
+
+
+      </div>
+    </section>
+
+    <section id="semester2" class="view">
+      <button class="back-btn" onclick="showView('years')">← Back</button>
+      <h1>Available Subjects</h1>
+      <div class="list">
+        <div class="list-item" onclick="showDownload('Java Technologies', 'java.pdf')">Java Technologies</div>
+        <div class="list-item" onclick="showDownload('Computer Networks', 'cn.pdf')">Computer Networks</div>
+      </div>
+    </section>
+    
+
+    <section id="download" class="view">
+      <button class="back-btn" onclick="goBackFromDownload()">← Back</button>
+      <h1 id="selected-subject">Subject Name</h1>
+      <div class="download-container">
+        <p>Your file is ready for download.</p>
+        <a href="#" download class="download-btn">Download PDF</a>
+      </div>
+    </section>
+  </main>
+
+  
+  <footer class="main-footer">
+    <div class="footer-links">
+      <a href="#">About Us</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Contact</a>
+    </div>
+    <p>© 2025 Notes Bridge. All Rights Reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+<script src="script.js"></script>
+</body>
+
+</html>
